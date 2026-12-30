@@ -29,7 +29,7 @@
 
 <header class="barra">
   <a class="marca" href="#inicio"><svg><use href="#luna"/></svg>+Night</a>
-  <nav aria-label="Secciones"><a href="#buscar">Buscar</a><a href="#plan">Plan</a><a href="#grupos">Grupos</a><a href="#opiniones">Opiniones</a><a href="#dudas">Dudas</a></nav>
+  <nav aria-label="Secciones"><a href="#buscar">Buscar</a><a href="#plan">Plan</a><a href="#grupos">Grupos</a><a href="#opiniones">Opiniones</a><a href="#dudas">Dudas</a><a href="#contacto" data-contacto hidden>Contacto</a></nav>
   <a class="pildora" href="#descarga" data-estado>Muy pronto</a>
 </header>
 
@@ -123,6 +123,27 @@
     <details><summary>¿De dónde salen los locales?</summary><p>De OpenStreetMap, un mapa abierto que hace gente de todo el mundo. La música y el ambiente los completa quien usa +Night con sus votos.</p></details>
     <details><summary>¿Y si no sé qué me apetece?</summary><p>Hay un botón para eso: “Sorpréndeme”. +Night decide por ti.</p></details>
   </div>
+</div></section>
+
+<section class="contacto" id="contacto" data-contacto hidden><div class="ancho">
+  <div><h2>¿Hacemos algo juntos?</h2><p>Si tienes una marca, un local o una idea para +Night, cuéntanosla aquí mismo. Te contestamos por correo.</p></div>
+  <form id="formulario" novalidate>
+    <fieldset><legend>¿Quién eres?</legend>
+      <label><input type="radio" name="tipo" value="marca" checked><span>Una marca</span></label>
+      <label><input type="radio" name="tipo" value="local"><span>Un local</span></label>
+      <label><input type="radio" name="tipo" value="otro"><span>Otra cosa</span></label>
+    </fieldset>
+    <div class="dos">
+      <label for="c-nombre">Tu nombre<input id="c-nombre" name="nombre" autocomplete="name" maxlength="80" required></label>
+      <label for="c-correo">Tu correo<input id="c-correo" name="correo" type="email" autocomplete="email" maxlength="160" required></label>
+    </div>
+    <label for="c-mensaje">Cuéntanos<textarea id="c-mensaje" name="mensaje" rows="5" maxlength="2000" required></textarea></label>
+    <label class="trampa" aria-hidden="true">No rellenes esto<input name="web" tabindex="-1" autocomplete="off"></label>
+    <p id="c-aviso" role="alert"></p>
+    <button class="boton">Enviar mensaje</button>
+    <small>Tu nombre y tu correo se guardan solo para contestarte.</small>
+  </form>
+  <div id="enviado" tabindex="-1" hidden><h3>Mensaje enviado</h3><p>Gracias por escribir. Te contestamos a <b></b>.</p></div>
 </div></section>
 
 <section class="descarga" id="descarga"><div class="ancho">

@@ -28,6 +28,62 @@ if (hay) {
   $('[data-tienda-duda]').textContent = `Ya. Está disponible para ${donde}; tienes el enlace al final de esta página.`;
 }
 
+/* ---------- Contacto ----------
+   Los mensajes se guardan en la tabla "contactos" de Supabase (ver contacto.sql).
+   La clave es la pública de la app: con ella se puede enviar, pero no leer. */
+const API = 'https://evqwwiuyqmlclgzqajnl.supabase.co/rest/v1/rpc/';
+const CLAVE = 'sb_publishable_x9alme1e42KT_psO-viYDg_kdX_O7e8';
+const pedir = async (funcion, datos) => {
+  const r = await fetch(API + funcion, { method: 'POST', headers: { apikey: CLAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+/* El apartado solo sale si Supabase está preparado para recibir mensajes */
+pedir('contacto_listo', {}).then((si) => {
+  if (si !== true) return;
+  $$('[data-contacto]').forEach((e) => (e.hidden = false));
+  if (location.hash === '#contacto') $('#contacto').scrollIntoView();
+}).catch(() => {});
+
+$('#formulario').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const boton = f.querySelector('button');
+  const aviso = $('#c-aviso');
+  const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, v.trim()]));
+  const mal = [
+    ['nombre', !d.nombre, 'Dinos tu nombre.'],
+    ['correo', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo), 'Revisa el correo: lo necesitamos para contestarte.'],
+    ['mensaje', d.mensaje.length < 5, 'Cuéntanos un poco más en el mensaje.'],
+  ].filter(([campo, fallo]) => {
+    $(`#c-${campo}`).setAttribute('aria-invalid', fallo);
+    return fallo;
+  });
+  aviso.textContent = mal.length ? mal[0][2] : '';
+  if (mal.length) return $(`#c-${mal[0][0]}`).focus();
+  if (boton.disabled) return;
+  boton.disabled = true;
+  boton.textContent = 'Enviando…';
+  let r;
+  try {
+    r = d.web ? 'ok' : await pedir('enviar_contacto', { p_tipo: d.tipo, p_nombre: d.nombre, p_correo: d.correo, p_mensaje: d.mensaje });
+  } catch {
+    r = 'error';
+  }
+  boton.disabled = false;
+  boton.textContent = 'Enviar mensaje';
+  if (r === 'ok') {
+    $('#enviado b').textContent = d.correo;
+    f.hidden = true;
+    $('#enviado').hidden = false;
+    return $('#enviado').focus();
+  }
+  aviso.textContent = {
+    limite: 'Ya nos han llegado varios mensajes seguidos. Prueba dentro de una hora.',
+    datos: 'Hay algo que no cuadra. Revisa los datos.',
+  }[r] || 'No se ha podido enviar. Tu mensaje sigue aquí: inténtalo otra vez.';
+});
+
 /* ---------- Locales de ejemplo (inventados) ---------- */
 const TIPOS = {
   discoteca: { uno: 'Discoteca', varios: 'Discotecas', emoji: '🪩', color: '#FF3DCB' },
