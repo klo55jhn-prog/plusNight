@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "+Night",
+    "slug": "plusnight",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.plusnight.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0616",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.plusnight.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "plusnight",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "+Night usa tu ubicación para mostrarte discotecas y pubs cerca de ti."
+        }
+      ]
+    ],
+    "backgroundColor": "#0B0616"
+  }
+}
